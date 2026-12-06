@@ -78,6 +78,12 @@ interface CloudflareEnv {
 	GITHUB_UPDATE_TOKEN?: string;
 	GITHUB_UPDATE_REF?: string;
 	GITHUB_UPDATE_REPO?: string;
+	/**
+	 * When "true", "1", "yes" or "on", this install acts as an active Team license
+	 * (unlimited seats, shared mailboxes, forwarding, branding) and does not need
+	 * a Paymug key. See NOTICE-BUILD3R.md.
+	 */
+	SELF_HOSTED_TEAM?: string;
 	/** "node" when served by the self-hosted runtime in server/, "vercel" on Vercel; unset on Workers. */
 	MAILFLARE_RUNTIME?: "node" | "vercel";
 	/** Shared secret the Cloudflare email relay signs inbound webhooks with (self-hosted only). */

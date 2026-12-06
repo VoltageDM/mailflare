@@ -4,6 +4,7 @@ import { getDb } from "@/db";
 import { licenseSettings } from "@/db/schema";
 import { LICENSE_PRODUCT_IDS } from "./constants";
 import { callPaymugLicenseApi } from "./paymug";
+import { isSelfHostedTeamEnabled, selfHostedTeamEntitlements, selfHostedTeamStatus } from "./self-hosted";
 import type { LicenseEntitlements, LicensePlan, LicenseStatus, PaymugLicenseAction } from "./types";
 import { hashLicenseKey, normalizeLicensePlan, parseFeatures } from "./utils";
 
@@ -49,10 +50,27 @@ function toLicenseStatus(settings: typeof licenseSettings.$inferSelect): License
 }
 
 export async function getLicenseStatus(env: CloudflareEnv): Promise<LicenseStatus> {
+	// BUILD3R (2026-12-06): SELF_HOSTED_TEAM overrides stored/Paymug state. See NOTICE-BUILD3R.md.
+	if (isSelfHostedTeamEnabled(env)) {
+		try {
+			const settings = await getOrCreateLicenseSettings(env);
+			return selfHostedTeamStatus({
+				instanceId: settings.instanceId,
+				instanceUrl: settings.instanceUrl,
+				activatedAt: settings.activatedAt,
+				validatedAt: settings.validatedAt,
+				features: parseFeatures(settings.features),
+			});
+		} catch {
+			return selfHostedTeamStatus();
+		}
+	}
 	return toLicenseStatus(await getOrCreateLicenseSettings(env));
 }
 
 export async function getLicenseEntitlements(env: CloudflareEnv): Promise<LicenseEntitlements> {
+	// Checked first so a missing table, failed read, or license-server result cannot downgrade it.
+	if (isSelfHostedTeamEnabled(env)) return selfHostedTeamEntitlements();
 	try {
 		const status = await getLicenseStatus(env);
 		// Pro adds accounts up to its seat limit; Team is unlimited and also unlocks shared mailboxes.

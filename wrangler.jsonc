@@ -4,6 +4,10 @@
 	"main": "./worker.ts",
 	"compatibility_date": "2026-05-20",
 	"keep_vars": true,
+	"vars": {
+		// BUILD3R: unlock Team entitlements on this self-hosted fork. See NOTICE-BUILD3R.md.
+		"SELF_HOSTED_TEAM": "true",
+	},
 	"compatibility_flags": [
 		"nodejs_compat",
 		"global_fetch_strictly_public"
