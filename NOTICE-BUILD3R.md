@@ -2,7 +2,7 @@
 
 This repository is a public fork of [hieunc229/mailflare](https://github.com/hieunc229/mailflare), licensed under the GNU Affero General Public License v3.0. The original copyright and the license text in `LICENSE` are unchanged.
 
-Anyone who uses a network instance of this modified version is entitled to the complete corresponding source, which is published at [https://github.com/BUILD3R-Dev/mailflare](https://github.com/BUILD3R-Dev/mailflare).
+Anyone who uses a network instance of this modified version is entitled to the complete corresponding source, which is published at [https://github.com/VoltageDM/mailflare](https://github.com/VoltageDM/mailflare).
 
 ## Modification (2026-12-06)
 
